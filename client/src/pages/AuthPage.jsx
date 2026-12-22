@@ -57,8 +57,19 @@ export default function AuthPage({ onAuth }) {
       </div>
 
       {/* Right Auth Form */}
-      <div className="flex items-center justify-center p-6 sm:p-12">
-        <div className="w-full max-w-md bg-white rounded-3xl border border-[#DCE3DF] p-8 sm:p-10">
+      <div className="flex flex-col min-h-screen lg:min-h-0 justify-between lg:justify-center p-0 lg:p-12">
+        {/* Mobile Navbar */}
+        <header className="lg:hidden bg-white border-b border-[#DCE3DF] px-5 py-3.5 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-xl bg-[#0F2A24] flex items-center justify-center text-[#E59A1A]">
+            <Star className="w-4 h-4 fill-current" />
+          </div>
+          <span className="font-semibold text-base text-[#0F2A24] tracking-tight">
+            Review Bridge
+          </span>
+        </header>
+
+        <div className="flex-1 flex items-center justify-center p-5 sm:p-8 lg:p-0">
+          <div className="w-full max-w-md bg-white rounded-3xl border border-[#DCE3DF] p-7 sm:p-10">
           <h2 className="font-display text-3xl text-[#0F2A24] mb-1">
             {isLogin ? 'Welcome back' : 'Create your account'}
           </h2>
@@ -142,6 +153,12 @@ export default function AuthPage({ onAuth }) {
             </button>
           </div>
         </div>
+        </div>
+
+        {/* Mobile Footer */}
+        <footer className="lg:hidden text-center py-4 px-5 text-xs text-[#4A635D] border-t border-[#DCE3DF] bg-white">
+          © {new Date().getFullYear()} Review Bridge
+        </footer>
       </div>
     </div>
   );
