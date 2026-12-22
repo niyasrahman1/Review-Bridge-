@@ -1,7 +1,14 @@
 import axios from 'axios';
 
+const envUrl = (import.meta.env.VITE_API_URL || '').trim();
+const baseURL =
+  envUrl ||
+  (window.location.hostname === 'localhost'
+    ? '/api'
+    : 'https://review-bridge.onrender.com/api');
+
 const api = axios.create({
-  baseURL: '/https://review-bridge.onrender.com',
+  baseURL,
 });
 
 api.interceptors.request.use((config) => {
