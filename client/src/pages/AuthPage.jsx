@@ -33,8 +33,8 @@ export default function AuthPage({ onAuth }) {
 
   return (
     <div className="min-h-screen bg-[#F8F9F7] grid grid-cols-1 lg:grid-cols-2">
-      {/* Left Brand Panel */}
-      <div className="bg-[#0F2A24] text-white p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+      {/* Left Brand Panel (Desktop only) */}
+      <div className="hidden lg:flex bg-[#0F2A24] text-white p-8 sm:p-12 lg:p-16 flex-col justify-between">
         <div className="flex items-center gap-2.5">
           <div className="w-9 h-9 rounded-xl bg-[#E59A1A] flex items-center justify-center text-[#0F2A24]">
             <Star className="w-5 h-5 fill-current" />
