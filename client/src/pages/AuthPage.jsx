@@ -85,7 +85,12 @@ export default function AuthPage({ onAuth }) {
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form
+            key={isLogin ? 'login' : 'register'}
+            onSubmit={handleSubmit}
+            autoComplete={isLogin ? 'on' : 'off'}
+            className="space-y-4"
+          >
             {!isLogin && (
               <div>
                 <label className="block text-sm font-medium text-[#0F2A24] mb-1.5">
@@ -145,6 +150,9 @@ export default function AuthPage({ onAuth }) {
               type="button"
               onClick={() => {
                 setIsLogin(!isLogin);
+                setName('');
+                setEmail('');
+                setPassword('');
                 setError('');
               }}
               className="text-[#13795B] font-semibold hover:underline"
